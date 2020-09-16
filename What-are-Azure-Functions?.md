@@ -31,6 +31,7 @@ const pg = require('pg');
 function executeSQL(context, params) {
     const connectionString = 'postgres://postgres:postgres@localhost:5432/sample_db'
     const client = new pg.Client({ connectionString })
+    let result = '' 
 
     client.connect();
     const { maxLat, minLat, maxLon, minLon } = params
@@ -38,9 +39,12 @@ function executeSQL(context, params) {
     const query = `SELECT * FROM subjects where lat < ${maxLat} and lat > ${minLat}
         and lon < ${maxLon} and lon > ${minLon}`;
 
-    client.query(query, (err, res) => {
-        res.rows.forEach(row => context.log(row))
-    });
+    client.query(query).then(res => {
+        context.res = {
+            body: res.rows
+        } 
+        context.done()  
+    })
 }
 
 // Entry point for the function. Note async is removed here
@@ -49,6 +53,6 @@ module.exports = function (context, req) {
 }
 ```
 
-Running the function above should log a result if I hit the endpoint `http://localhost:7071/api/temperature?maxLat=-52&minLat=-52.1&minLon=-58.5&maxLon=-58.4` when the Function is running (`fn + F5` from VS Code), as long as I have a local PostgreSQL server running with a `subjects` table and valid data. This also assumes the folder containing your function's `index.js` file is titled 'Temperature' (see route).
+Running the function above should return a result if I hit the endpoint `http://localhost:7071/api/subjects?maxLat=-52&minLat=-52.1&minLon=-58.5&maxLon=-58.4` when the Function is running (`fn + F5` from VS Code), as long as I have a local PostgreSQL server running with a `subjects` table and valid data. This also assumes the folder containing your function's `index.js` file is titled 'Subjects' (see route).
 
 Again, this is still a WIP. The above example only logs out the results. This example still needs to account for error handling and managing the connection (`context.done()`?).
