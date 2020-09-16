@@ -31,7 +31,6 @@ const pg = require('pg');
 function executeSQL(context, params) {
     const connectionString = 'postgres://postgres:postgres@localhost:5432/sample_db'
     const client = new pg.Client({ connectionString })
-    let result = '' 
 
     client.connect();
     const { maxLat, minLat, maxLon, minLon } = params
