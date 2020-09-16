@@ -49,6 +49,6 @@ module.exports = function (context, req) {
 }
 ```
 
-Running the function above should return a result if I hit the endpoint `http://localhost:7071/api/temperature?maxLat=-52&minLat=-52.1&minLon=-58.5&maxLon=-58.4` when the Function is running (`fn + F5` from VS Code), as long as I have a local PostgreSQL server running with a `subjects` table and valid data.  
+Running the function above should log a result if I hit the endpoint `http://localhost:7071/api/temperature?maxLat=-52&minLat=-52.1&minLon=-58.5&maxLon=-58.4` when the Function is running (`fn + F5` from VS Code), as long as I have a local PostgreSQL server running with a `subjects` table and valid data.  
 
 Again, this is still a WIP. The above example only logs out the results. This example still needs to account for error handling and managing the connection (`context.done()`?).
