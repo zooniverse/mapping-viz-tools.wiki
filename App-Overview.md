@@ -15,4 +15,4 @@ The app is made of three pages.
 
 The front end application is written in javascript, which communicates with a Postgresql database via an Azure Functions service.
 
-The database requirements are minimal: a `subjects` table and ancillary data tables (e.g., `temperatures`).
+The database requirements are minimal for the project: a `subjects` table and ancillary data tables (e.g., `temperatures`). As a result, a minimal serverless backend option was sought to keep the tech stack lean.  Given the recent migration to Microsoft Azure as the Zooniverse's cloud computing provider, Azure Functions was selected as the service for the app to interface with a centrally-hosted (via zooniverse-staging and zooniverse-production) DB also on Azure.
