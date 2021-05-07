@@ -1,13 +1,27 @@
 ## DB Tables
 
-The DB for Mapping Viz Tools includes two tables:
-1. **Subjects**: Floating Forest subjects, with joined temperature data (`temp_celsius`) and cross-ID for temperature table (`temperature_grid_index`).
+### **Subjects**
+Floating Forest subjects, with joined temperature data (`temp_celsius`) and cross-ID for temperature table (`temperature_grid_index`).
 
-Column Descriptions: TBD
+Column Descriptions:
+- `id`: subject ID; identical to Panoptes subject ID value
+- `latitude`/`longitude`: center spatial position of subject (from subject metadata)
+- `date`: date of LANDSAT observation from subject metadata (format = YYYY-MM-DD)
+- `metadata`/`media_location`/`subject_set_id`: Panoptes subject metadata & ancillary info
+- `kelp_km2`: area of kelp coverage in square kilometers for subject, based on N >= 4 classification threshold
+- `temperature_grid_index`: spatial grid ID (range: 1 to 2016) for low-res (0.25 deg) temperature grid
+- `temp_celsius`: pre-joined temperature from `temperatures` DB table.  These entries are enhanced over DB-based join -- uses a local non-`NULL` value in case that best match (year-month date + spatial location) is `NULL`.
 
-2. **Temperatures**: Temperatures (`temp_celsius`) are available at monthly resolution for dates in the range from Jan 1982 to Dec 2019 spanning a low-to-moderate resolution spatial grid.
+### **Temperatures**
+Temperatures (`temp_celsius`) are available at monthly resolution (adopting value for 15th of month, no averaging attempted) for dates in the range from Jan 1982 to Dec 2019 spanning a low-to-moderate resolution spatial grid.
 
-Column Descriptions: TBD
+Column Descriptions
+- `id`: arbitrary ID for gridpoint-date combination
+- `latitude` / `longitude`: spatial position of grid point
+- `temp_celsius`: sea surface temperature in Celsius degrees, based on Optimum Interpolation Sea Surface Temperature (OISST v2.1; [link](https://www.ncdc.noaa.gov/oisst)) derived from gridded netCDF data files ([link](https://www.ncei.noaa.gov/data/sea-surface-temperature-optimum-interpolation/v2.1/access/avhrr/)).
+- `date`: date of daily temperature observation (format = YYYY-MM-DD)
+- `temperature_grid_index`: spatial grid ID (range: 1 to 2016) for low-res (0.25 deg) temperature grid
+
 
 ## Using Temperature Data
 
