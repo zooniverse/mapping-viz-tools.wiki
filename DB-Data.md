@@ -12,6 +12,8 @@ Column Descriptions:
 - `temperature_grid_index`: spatial grid ID (range: 1 to 2016) for low-res (0.25 deg) temperature grid
 - `temp_celsius`: pre-joined temperature from `temperatures` DB table.  These entries are enhanced over DB-based join -- uses a local non-`NULL` value in case that best match (year-month date + spatial location) is `NULL`.
 
+CSV Data File: [preliminary data for 1.3k subjects (Dropbox; 1.9 MB)](https://www.dropbox.com/s/vn9zde6gvyihxvp/subjects.csv?dl=0)
+
 ### **Temperatures**
 Temperatures (`temp_celsius`) are available at monthly resolution (adopting value for 15th of month, no averaging attempted) for dates in the range from Jan 1982 to Dec 2019 spanning a low-to-moderate resolution spatial grid.
 
@@ -21,6 +23,8 @@ Column Descriptions
 - `temp_celsius`: sea surface temperature in Celsius degrees, based on Optimum Interpolation Sea Surface Temperature (OISST v2.1; [link](https://www.ncdc.noaa.gov/oisst)) derived from gridded netCDF data files ([link](https://www.ncei.noaa.gov/data/sea-surface-temperature-optimum-interpolation/v2.1/access/avhrr/)).
 - `date`: date of daily temperature observation (format = YYYY-MM-DD)
 - `temperature_grid_index`: spatial grid ID (range: 1 to 2016) for low-res (0.25 deg) temperature grid
+
+CSV Data File: [data (Dropbox; 41 MB)](https://www.dropbox.com/s/s54u8ag1gxs95r3/temperatures.csv?dl=0)
 
 
 ## Using Temperature Data
